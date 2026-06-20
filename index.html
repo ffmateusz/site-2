@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANTVIC CRAFT STUDIO LTD | Architectural Metal Manufacturing</title>
+    <meta name="description" content="Precision architectural and structural metals manufacturing, custom metal doors, and fabricated components in Chigwell, UK.">
+    <style>
+        /* DESIGN SYSTEM: INDUSTRIAL METAL & PRECISION ENGINEERING */
+        :root {
+            --bg-base: #111827;         /* Very Dark Slate / Iron */
+            --bg-panel: #1F2937;        /* Slate 800 */
+            --metal-light: #94A3B8;     /* Brushed Silver */
+            --metal-dark: #334155;      /* Dark Steel */
+            --accent-yellow: #FACC15;   /* Industrial Safety Yellow */
+            --text-main: #F8FAFC;       /* Off White */
+            --text-muted: #CBD5E1;      /* Light Slate */
+            --border-steel: rgba(148, 163, 184, 0.2);
+            
+            --font-display: 'Oswald', 'Impact', sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Blueprint & Steel Texture Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Ambient Forge Glow */
+        .forge-glow {
+            position: fixed;
+            top: -20vh; right: -10vw;
+            width: 60vw; height: 60vh;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.05) 0%, transparent 60%);
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-yellow);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* CSS Anvil/Metal Profile Icon */
+        .logo-icon {
+            width: 30px; height: 30px;
+            background: var(--metal-light);
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-icon::after {
+            content: '';
+            width: 20px; height: 20px;
+            background: var(--bg-base);
+            clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+        }
+
+        .nav-links { display: flex; gap: 30px; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;}
+        .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-yellow); }
+
+        .btn-nav {
+            background: transparent;
+            color: var(--accent-yellow) !important;
+            padding: 8px 20px;
+            border: 2px solid var(--accent-yellow);
+            border-radius: 2px;
+            transition: all 0.3s;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+        }
+        .btn-nav:hover { background: var(--accent-yellow); color: var(--bg-base) !important; }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 5% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--accent-yellow);
+            padding: 8px 16px;
+            border-left: 4px solid var(--accent-yellow);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .text-gradient {
+            color: var(--accent-yellow);
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 550px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: var(--bg-base);
+            padding: 18px 40px;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--metal-light);
+            transform: translateY(-2px);
+        }
+
+        /* Abstract Metal Fabrication Graphic */
+        .hero-graphic {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metal-panel {
+            width: 300px; height: 400px;
+            background: linear-gradient(135deg, var(--metal-dark), var(--bg-panel));
+            border: 2px solid var(--metal-light);
+            border-radius: 4px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-shadow: 20px 20px 50px rgba(0,0,0,0.5);
+        }
+        
+        .metal-panel::before {
+            content: '';
+            position: absolute;
+            top: 20px; right: -40px;
+            width: 100px; height: 300px;
+            border: 2px dashed var(--accent-yellow);
+            z-index: -1;
+        }
+
+        .rivet {
+            width: 8px; height: 8px; background: var(--metal-light); border-radius: 50%; position: absolute;
+        }
+        .rivet-1 { top: 10px; left: 10px; }
+        .rivet-2 { top: 10px; right: 10px; }
+        .rivet-3 { bottom: 10px; left: 10px; }
+        .rivet-4 { bottom: 10px; right: 10px; }
+
+        .cad-lines {
+            flex: 1;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin: 10px 0;
+            display: flex; align-items: center; justify-content: center;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 20px);
+        }
+        
+        .cad-door {
+            width: 120px; height: 200px;
+            border: 2px solid var(--accent-yellow);
+            position: relative;
+        }
+        .cad-door::after {
+            content: ''; position: absolute; top: 50%; right: 10px; width: 8px; height: 20px; background: var(--accent-yellow);
+        }
+
+        /* --- MANUFACTURING DIVISIONS --- */
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            border-left: 6px solid var(--accent-yellow);
+            padding-left: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-steel);
+            padding: 40px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card-icon {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            color: var(--accent-yellow);
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- B2B APP PROMO (CRITICAL FOR GOOGLE PLAY CONSOLE) --- */
+        .app-promo {
+            background: linear-gradient(135deg, var(--bg-panel) 0%, #000 100%);
+            border: 1px solid var(--border-steel);
+            border-radius: 8px;
+            padding: 80px 5%;
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 3.2rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .app-list { list-style: none; margin: 30px 0; }
+        .app-list li {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: var(--text-muted);
+        }
+        .app-list li::before {
+            content: '>';
+            font-family: var(--font-mono);
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+
+        /* Mobile Device Mockup for B2B Portal */
+        .mockup-phone {
+            width: 100%;
+            max-width: 320px;
+            height: 600px;
+            margin: 0 auto;
+            background: #000;
+            border: 4px solid var(--metal-dark);
+            border-radius: 35px;
+            padding: 15px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-screen {
+            flex: 1;
+            background: var(--bg-base);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .ui-header {
+            padding: 20px;
+            background: var(--bg-panel);
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--accent-yellow);
+            border-bottom: 1px solid var(--border-steel);
+            letter-spacing: 1px;
+        }
+
+        .ui-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ui-module {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 3px solid var(--accent-yellow);
+        }
+        
+        .ui-module-title { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase;}
+        .ui-module-val { font-size: 1.1rem; font-weight: bold; color: var(--text-main); }
+        
+        .progress-track { height: 4px; background: var(--metal-dark); margin-top: 10px; border-radius: 2px;}
+        .progress-fill { height: 100%; width: 65%; background: var(--accent-yellow); border-radius: 2px;}
+
+        .ui-btn {
+            margin-top: auto;
+            background: var(--metal-dark);
+            color: var(--text-main);
+            text-align: center;
+            padding: 15px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid var(--border-steel);
+        }
+
+        /* --- VERIFICATION REGISTRY (EXACT D&B MATCH) --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-steel);
+            border-radius: 4px;
+            padding: 40px;
+        }
+
+        .data-row {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent-yellow);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .data-value {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-steel);
+            border-radius: 2px;
+            font-family: var(--font-body);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            border-top: 1px solid var(--border-steel);
+            padding: 80px 5% 40px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-yellow);
+            font-family: var(--font-display);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--text-main); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #475569;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero-graphic { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="forge-glow"></div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            ANTVIC CRAFT STUDIO
+        </div>
+        <div class="nav-links">
+            <a href="#services">Manufacturing</a>
+            <a href="#app">B2B Portal</a>
+            <a href="#registry">Company Data</a>
+            <a href="#contact" class="btn-nav">Client Access</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tag">Architectural & Structural Metals</div>
+                <h1>Precision Fabrication.<br>Structural <span class="text-gradient">Integrity</span>.</h1>
+                <p>ANTVIC CRAFT STUDIO LTD specializes in the manufacturing of fabricated metal products, custom architectural metal doors, sash, and trim for the UK construction sector.</p>
+                <a href="#app" class="btn-primary">View B2B App</a>
+            </div>
+            
+            <!-- Abstract Metal Graphic -->
+            <div class="hero-graphic">
+                <div class="metal-panel">
+                    <div class="rivet rivet-1"></div>
+                    <div class="rivet rivet-2"></div>
+                    <div class="rivet rivet-3"></div>
+                    <div class="rivet rivet-4"></div>
+                    <div style="font-family: var(--font-mono); color: var(--text-muted); font-size: 0.75rem; text-align: right;">CAD_MODEL_01</div>
+                    <div class="cad-lines">
+                        <div class="cad-door"></div>
+                    </div>
+                    <div style="font-family: var(--font-display); color: var(--accent-yellow); font-size: 1.2rem; text-transform: uppercase;">Metal Doors & Trim</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CORPORATE SERVICES (D&B ALIGNED) -->
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Industrial Capabilities</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">[01]</div>
+                <h3>Architectural Metals</h3>
+                <p>Leading Architectural and Structural Metals Manufacturing. We engineer load-bearing structures and bespoke architectural frameworks for commercial developments.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">[02]</div>
+                <h3>Fabricated Products</h3>
+                <p>Comprehensive Fabricated Metal Product Manufacturing, delivering precision-machined components utilizing advanced metallurgy and CNC technology.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">[03]</div>
+                <h3>Doors, Sash & Trim</h3>
+                <p>Specialized production of metal doors, sash, and trim, combining robust industrial security standards with modern architectural aesthetics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2C/B2B APP PROMO (CRUCIAL FOR GOOGLE PLAY CONSOLE) -->
+    <section id="app" class="section" style="padding-top: 0;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="hero-tag" style="border-color: var(--text-muted); color: var(--text-muted); background: transparent;">Google Play Developer Entity</div>
+                <h2>MetalCraft B2B Portal</h2>
+                <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 15px; font-weight: 600;">
+                    To streamline the custom manufacturing pipeline for contractors and architects, <strong>ANTVIC CRAFT STUDIO LTD deploys a proprietary mobile B2B portal.</strong>
+                </p>
+                <p style="color: var(--text-muted); line-height: 1.7;">
+                    The Antvic MetalCraft application allows our construction partners to submit precise structural measurements, review 3D CAD approvals for metal doors and trims, and track fabrication progress on the factory floor directly from their Android devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>Submit and review architectural measurements securely.</li>
+                    <li>Approve 3D CAD models for fabricated metal products.</li>
+                    <li>Real-time fabrication tracking from foundry to delivery.</li>
+                    <li>Direct technical communication with our metallurgy engineers.</li>
+                </ul>
+            </div>
+            
+            <!-- CSS Phone Mockup -->
+            <div class="mockup-phone">
+                <div class="phone-screen">
+                    <div class="ui-header">ANTVIC_PORTAL</div>
+                    <div class="ui-content">
+                        
+                        <div class="ui-module">
+                            <div class="ui-module-title">ACTIVE ORDER #A-889</div>
+                            <div class="ui-module-val">Commercial Sash & Trim</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Client: Apex Construction</div>
+                        </div>
+
+                        <div class="ui-module">
+                            <div class="ui-module-title">FABRICATION STATUS</div>
+                            <div class="ui-module-val" style="color: var(--accent-yellow);">Milling & Welding</div>
+                            <div class="progress-track"><div class="progress-fill"></div></div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">Est. Completion: 4 Days</div>
+                        </div>
+                        
+                        <div class="ui-module" style="background: transparent; border: 1px dashed var(--metal-light);">
+                            <div class="ui-module-title">PENDING APPROVAL</div>
+                            <div style="font-size: 0.9rem;">Metal Door Schematics v2</div>
+                        </div>
+
+                        <div class="ui-btn">View CAD Blueprints</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VERIFICATION REGISTRY (EXACT D&B MATCH WITH CITATIONS) -->
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Database Registry</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <!-- D&B Verified Data -->
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">ANTVIC CRAFT STUDIO LTD</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">Volodymyr Shostak</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification Profile</span>
+                    <span class="data-value" style="font-size: 0.95rem; line-height: 1.6;">
+                        • Architectural and Structural Metals Manufacturing<br>
+                        • Fabricated Metal Product Manufacturing<br>
+                        • Manufacturing<br>
+                        • Metal doors, sash, and trim
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters Address</span>
+                    <span class="data-value" style="font-size: 0.95rem;">
+                        50 Hycliffe Gardens CHIGWELL<br>
+                        IG7 5HJ United Kingdom
+                    </span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Digital Endpoint</span>
+                    <span class="data-value" style="color: var(--accent-yellow);">info@antviccraftstudio.cloud</span>
+                </div>
+            </div>
+
+            <!-- Inquiries Form -->
+            <div id="contact">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px; text-transform: uppercase;">Contractor Inquiries</h3>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">Contact our fabrication plant to submit architectural specifications, inquire about structural metal manufacturing, or request access to the B2B App.</p>
+                
+                <form onsubmit="event.preventDefault();">
+                    <input type="text" placeholder="Contracting Firm / Architect Name" required>
+                    <input type="email" placeholder="Corporate Email Address" required>
+                    <textarea placeholder="Define your structural metal requirements or app support issue..." rows="4" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Submit Transmission</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <div class="logo-icon"></div>
+                    ANTVIC CRAFT STUDIO
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Precision manufacturing of architectural and structural metals, doors, and trim for the United Kingdom construction sector.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Digital Platforms</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Status</a></li>
+                    <li><a href="#">Report App Sync Error</a></li>
+                    <li><a href="#" style="color: var(--text-main); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">B2B API Access</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Manufacturing Quality Standards</a></li>
+                    <li><a href="#">Commercial Procurement Terms</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 ANTVIC CRAFT STUDIO LTD. Registered in the UK. Fabrication facilities operational.
+        </div>
+    </footer>
+
+</body>
+</html>
